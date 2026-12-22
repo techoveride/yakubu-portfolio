@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import Palette from '../components/Palette.astro';
+
+interface Props { title?: string; description?: string; }
+const {
+  title = 'Yakubu Buba · Security Engineer who builds',
+  description = 'Security engineer and developer. Six years building and securing WordPress platforms, mobile apps and the systems behind them.',
+} = Astro.props;
+const path = Astro.url.pathname;
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const posts = await getCollection('blog');
+const commands = [
+  { label: 'Home', href: '/', kind: 'page' },
+  { label: 'Selected work', href: '/#work', kind: 'section' },
+  { label: 'About', href: '/#about', kind: 'section' },
+  { label: 'Credentials', href: '/#credentials', kind: 'section' },
+  { label: 'Contact', href: '/#contact', kind: 'section' },
+  { label: 'Write-ups', href: '/blog', kind: 'page' },
+  { label: 'Download CV', href: '/Yakubu_Buba_CV.pdf', kind: 'file' },
+  { label: 'Email Yakubu', href: 'mailto:bubayakubu@outlook.com', kind: 'contact' },
+  { label: 'GitHub', href: 'https://github.com/TechOveride', kind: 'link' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yakubu-buba', kind: 'link' },
+  ...projects.map((p) => ({ label: p.data.title, href: `/work/${p.id}`, kind: p.data.categories[0] })),
+  ...posts.map((p) => ({ label: p.data.title, href: `/blog/${p.id}`, kind: 'write-up' })),
+];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="brand" href="/"><span class="dot" aria-hidden="true"></span><span>yakubu<b>.</b>buba</span></a>
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/blog" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Write-ups</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <button class="kbd-btn" type="button" data-palette-open aria-label="Open command menu">Jump to… <kbd>Ctrl K</kbd></button>
+      </div>
+    </nav>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Yakubu Buba · Kigali / Nigeria</span>
+        <span>built static · served with strict CSP · no trackers</span>
+      </div>
+    </footer>
+    <Palette commands={commands} />
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

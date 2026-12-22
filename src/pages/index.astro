@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const count = (c: string) => projects.filter((p) => p.data.categories.includes(c as any)).length;
+const filters = [
+  ['all', 'All', projects.length], ['security', 'Cybersecurity', count('security')],
+  ['wordpress', 'WordPress', count('wordpress')], ['mobile', 'Mobile', count('mobile')],
+] as const;
+const caps = [
+  ['01 · offence', 'Offensive security', 'Recon-to-root penetration testing, vulnerability assessment and exploitation in controlled labs, every finding paired with a fix.'],
+  ['02 · web', 'Secure WordPress engineering', 'Custom plugins, post types and PHP/MySQL features on platforms hardened with Cloudflare, WAF rules and tested backups.'],
+  ['03 · mobile', 'Mobile apps', 'Flutter and Android apps built for African users: low bandwidth, local languages, and privacy by default.'],
+  ['04 · defence', 'GRC & AI-assisted defence', 'Hardening, control selection and risk reduction, plus research into AI that spots fraud and weak systems early.'],
+];
+---
+<Base>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">// security engineer · developer</p>
+        <h1>
+          <span class="line" data-decrypt>Security engineer</span>
+          <span class="line accent" data-decrypt>who builds.</span>
+        </h1>
+        <p class="lede">I'm Yakubu Buba. For six years I've built and secured web and mobile systems: WordPress platforms, Flutter apps, and the security that keeps them standing.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn" href="/Yakubu_Buba_CV.pdf">Download CV</a>
+          <a class="btn" href="mailto:bubayakubu@outlook.com">Get in touch</a>
+        </div>
+      </div>
+      <aside class="console reveal" aria-label="Track record">
+        <header><i></i><i></i><i></i><span>~/yakubu — status</span></header>
+        <div class="log" data-log aria-hidden="true">
+          <p><span class="hi">$</span> whoami</p>
+          <p>security engineer · wordpress · flutter</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong data-count="99.9" data-suffix="%">99.9%</strong><small>Platform uptime</small></div>
+          <div class="metric"><strong data-count="30" data-suffix="+">30+</strong><small>Sites shipped</small></div>
+          <div class="metric"><strong data-count="11000" data-suffix="+">11,000+</strong><small>SEO issues fixed</small></div>
+          <div class="metric"><strong data-count="88">88</strong><small>Backdoors removed</small></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="work">
+      <div class="sec-head reveal">
+        <span class="num">01</span><h2>Selected work</h2>
+        <p>Web, mobile and security work. Every card says what protects it.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <span class="pill" aria-hidden="true"></span>
+        {filters.map(([key, label, n], i) => (
+          <button type="button" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>{label}<span class="count">{n}</span></button>
+        ))}
+      </div>
+      <div class="grid" data-grid>
+        {projects.map((p) => <ProjectCard project={p} wide={p.data.featured && p.data.caseStudy} />)}
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-head reveal"><span class="num">02</span><h2>Building and defending</h2></div>
+      <div class="about">
+        <div class="reveal">
+          <p>I started in web development in 2020 and moved toward security because it kept showing up in the work: protecting user records on a global streaming platform, and recovering hacked sites for clients in Nigeria and the United States.</p>
+          <p>Today I build <strong>WordPress platforms</strong> and <strong>Flutter apps</strong>, and I secure what I build. I'm studying for an <strong>MSc in Information Technology at Carnegie Mellon University Africa</strong>, concentrating in cybersecurity, with research on detecting cyber fraud across Africa.</p>
+        </div>
+        <div class="caps reveal">
+          {caps.map(([tag, h, p]) => <div class="cap"><span class="tag">{tag}</span><h3>{h}</h3><p>{p}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="sec-head reveal"><span class="num">03</span><h2>Credentials</h2></div>
+      <div class="creds">
+        <div class="cred reveal"><span class="mono">Education</span><h3>MSc Information Technology</h3><p>Carnegie Mellon University Africa · cybersecurity concentration · Mastercard Foundation Scholar</p></div>
+        <div class="cred reveal"><span class="mono">Education</span><h3>BSc Computer Science</h3><p>Ahmadu Bello University, Zaria · Second Class Upper</p></div>
+        <div class="cred reveal"><span class="mono">Security</span><h3>Google Cybersecurity Professional</h3><p>Risk management, network security, SIEM/IDS, incident response, Python automation</p></div>
+        <div class="cred reveal"><span class="mono">Cloud</span><h3>Linux Foundation</h3><p>Linux (LFS101), Cloud Infrastructure (LFS151), Kubernetes (LFS158)</p></div>
+        <div class="cred reveal"><span class="mono">AI</span><h3>AWS AI &amp; ML Scholars · Building with LLMs</h3><p>Future AWS AI Programmer (Udacity) · LLM foundations, RAG and agents</p></div>
+        <div class="cred reveal"><span class="mono">Next</span><h3>ISACA CISA, then CCOA</h3><p>IT audit, governance and cybersecurity operations</p></div>
+      </div>
+      <div class="skills reveal">
+        {['Penetration testing','Kali Linux','Incident response','SIEM / IDS','WordPress','PHP','MySQL','Flutter','Dart','Python','Cloudflare','AWS','Git'].map((s) => <span>{s}</span>)}
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow reveal">// open to roles and collaborations</p>
+      <h2 class="reveal">Let's build something<br />hard to break.</h2>
+      <a class="mail reveal" href="mailto:bubayakubu@outlook.com">bubayakubu@outlook.com</a>
+      <div class="links reveal">
+        <a href="https://github.com/TechOveride">GitHub</a>
+        <a href="https://www.linkedin.com/in/yakubu-buba">LinkedIn</a>
+        <a href="/Yakubu_Buba_CV.pdf">CV</a>
+      </div>
+    </section>
+  </div>
+</Base>

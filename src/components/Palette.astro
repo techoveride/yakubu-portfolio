@@ -1,0 +1,12 @@
+---
+interface Props { commands: { label: string; href: string; kind: string }[] }
+const { commands } = Astro.props;
+---
+<div class="palette" data-palette role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="box">
+    <input type="text" placeholder="Search projects, pages, write-ups…" aria-label="Search" autocomplete="off" spellcheck="false" />
+    <ul role="listbox"></ul>
+    <div class="hint"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+  <script type="application/json" id="cmd-data" set:html={JSON.stringify(commands)} />
+</div>

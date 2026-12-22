@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b0a07"/>
+  <path d="M32 7l20 7v15c0 13-8.6 22-20 28C20.6 51 12 42 12 29V14z" fill="none" stroke="#ffb020" stroke-width="3"/>
+  <text x="32" y="40" font-family="ui-monospace,Menlo,monospace" font-size="22" font-weight="700" fill="#ffb020" text-anchor="middle">YB</text>
+</svg>

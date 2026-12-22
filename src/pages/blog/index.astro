@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Write-ups · Yakubu Buba" description="Security write-ups: how systems broke and how to fix them.">
+  <div class="wrap page">
+    <p class="eyebrow">// write-ups</p>
+    <h1>What I break,<br />and how to fix it.</h1>
+    <div class="posts">
+      {posts.map((p) => (
+        <a class="post" href={`/blog/${p.id}`}>
+          <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)} · {p.data.tags.join(' · ')}</time>
+          <h2>{p.data.title}</h2>
+          {p.data.summary && <p>{p.data.summary}</p>}
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

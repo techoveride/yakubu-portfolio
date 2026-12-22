@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; wide?: boolean }
+const { project, wide = false } = Astro.props;
+const d = project.data;
+const labels = { security: 'Security', wordpress: 'WordPress', mobile: 'Mobile' } as const;
+const status = { live: ['Live', 'live'], 'in-development': ['In development', 'dev'], private: ['Confidential client', ''] } as const;
+const [statusText, statusCls] = status[d.status];
+const glyph = d.categories[0] === 'security' ? '</>' : d.categories[0] === 'mobile' ? '[ ▯ ]' : 'wp://';
+---
+<article class:list={['card', 'reveal', { wide }]} data-cats={d.categories.join(' ')}>
+  <div class="media">
+    <span class:list={['badge', statusCls]}>{statusText}</span>
+    {d.impact && <span class="impact">{d.impact}</span>}
+    {d.shots.desktop
+      ? <img src={d.shots.desktop} alt={`Screenshot of ${d.title}`} loading="lazy" decoding="async" />
+      : <div class="art" data-cat={d.categories[0]} aria-hidden="true"><span class="scan"></span><span class="glyph">{glyph}</span></div>}
+    {d.shots.video && <video data-src={d.shots.video} muted loop playsinline preload="none" aria-hidden="true"></video>}
+  </div>
+  <div class="body">
+    <div class="cats">{d.categories.map((c) => <span>{labels[c]}</span>)}{d.year && <span>· {d.year}</span>}</div>
+    <h3><a href={`/work/${project.id}`}>{d.title}</a></h3>
+    <p class="sum">{d.summary}</p>
+    {d.security && (
+      <p class="secline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>{d.security}</span></p>
+    )}
+    <div class="chips">{d.stack.slice(0, 5).map((s) => <span>{s}</span>)}</div>
+    <span class="go">{d.caseStudy ? 'Read case study →' : 'View project →'}</span>
+  </div>
+</article>

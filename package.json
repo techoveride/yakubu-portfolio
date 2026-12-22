@@ -1,0 +1,20 @@
+{
+  "name": "yakubu-buba-portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "capture": "node tools/capture.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.5.0",
+    "@fontsource-variable/space-grotesk": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0",
+    "gray-matter": "^4.0.3"
+  }
+}
