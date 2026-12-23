@@ -10,4 +10,7 @@ impact: "99.9% uptime"
 year: 2023
 order: 4
 featured: true
+regionNote: "may be region-restricted"
+shots:
+  desktop: /projects/emmanuel-tv/cover.svg
 ---

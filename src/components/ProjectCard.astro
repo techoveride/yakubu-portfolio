@@ -27,7 +27,7 @@ const glyph = d.categories[0] === 'security' ? '</>' : d.categories[0] === 'mobi
     <div class="chips">{d.stack.slice(0, 5).map((s) => <span>{s}</span>)}</div>
     <div class="foot">
       <span class="go">{d.caseStudy ? 'Read case study →' : 'View project →'}</span>
-      {d.url && <a class="live" href={d.url} target="_blank" rel="noopener">{new URL(d.url).hostname.replace(/^www\./, '')} ↗</a>}
+      {d.url && <a class="live" href={d.url} target="_blank" rel="noopener">{new URL(d.url).hostname.replace(/^www\./, '')} ↗{d.regionNote && <span class="note"> · {d.regionNote}</span>}</a>}
       {!d.url && d.repo && <a class="live" href={d.repo} target="_blank" rel="noopener">Code ↗</a>}
     </div>
   </div>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="High-traffic media platform: 30,000+ daily users at 99.9% uptime">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+    <radialGradient id="a" cx="30%" cy="35%" r="55%"><stop offset="0" stop-color="#ffb020" stop-opacity=".22"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b" cx="85%" cy="85%" r="45%"><stop offset="0" stop-color="#3ddc97" stop-opacity=".14"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
+    <linearGradient id="amb" x1="0" x2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#07080a"/><rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#a)"/><rect width="1600" height="1000" fill="url(#b)"/>
+
+  <!-- player -->
+  <g transform="translate(90 150)">
+    <rect width="760" height="440" rx="18" fill="#0e1014" stroke="#33373f"/>
+    <rect x="22" y="22" width="716" height="340" rx="10" fill="#15181d"/>
+    <g opacity=".5" stroke="#ffb020" stroke-width="2" fill="none">
+      <path d="M60 300 C 180 220, 260 330, 380 250 S 600 200, 700 260"/>
+      <path d="M60 330 C 200 270, 300 340, 420 290 S 620 260, 700 300" stroke="#ff6a3d"/>
+    </g>
+    <circle cx="380" cy="192" r="58" fill="url(#amb)"/><path d="M362 162v60l50-30z" fill="#120c00"/>
+    <rect x="40" y="38" width="86" height="30" rx="6" fill="#ff3b30"/>
+    <text x="83" y="59" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle">● LIVE</text>
+    <rect x="22" y="388" width="716" height="8" rx="4" fill="#23262c"/><rect x="22" y="388" width="470" height="8" rx="4" fill="url(#amb)"/>
+    <text x="22" y="424" fill="#9aa1ab" font-family="Menlo,Consolas,monospace" font-size="18">global stream · 30,000+ daily viewers</text>
+  </g>
+
+  <!-- edge/security stack -->
+  <g font-family="Menlo,Consolas,monospace" font-size="20" transform="translate(90 640)">
+    <g><rect width="235" height="64" rx="12" fill="#0e1014" stroke="#33373f"/><text x="117" y="40" fill="#eef0f2" text-anchor="middle">Cloudflare CDN</text></g>
+    <g transform="translate(262 0)"><rect width="235" height="64" rx="12" fill="#0e1014" stroke="#33373f"/><text x="117" y="40" fill="#eef0f2" text-anchor="middle">Sucuri WAF</text></g>
+    <g transform="translate(524 0)"><rect width="236" height="64" rx="12" fill="#0e1014" stroke="#33373f"/><text x="118" y="40" fill="#eef0f2" text-anchor="middle">.htaccess rules</text></g>
+    <text x="0" y="118" fill="#3ddc97">✓ backdoor attempts blocked · inputs sanitised</text>
+    <text x="0" y="154" fill="#3ddc97">✓ CDN delivery optimised for global viewers</text>
+  </g>
+
+  <!-- uptime -->
+  <g transform="translate(1180 250)" text-anchor="middle">
+    <circle cx="0" cy="170" r="170" fill="none" stroke="#23262c" stroke-width="26"/>
+    <circle cx="0" cy="170" r="170" fill="none" stroke="url(#amb)" stroke-width="26" stroke-linecap="round" stroke-dasharray="1067 1068" transform="rotate(-90 0 170)"/>
+    <text x="0" y="200" fill="#eef0f2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="104" letter-spacing="-4">99.9%</text>
+    <text x="0" y="440" fill="#9aa1ab" font-family="Menlo,Consolas,monospace" font-size="24" letter-spacing="6">PLATFORM UPTIME</text>
+  </g>
+</svg>

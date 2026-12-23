@@ -236,3 +236,4 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .live { position: relative; z-index: 5; font: .78rem var(--mono); color: var(--mint); border: 1px solid rgba(61,220,151,.3); border-radius: 999px; padding: 4px 10px; transition: background .2s; }
 .live:hover { background: rgba(61,220,151,.12); }
+.live .note { color: var(--dim); }

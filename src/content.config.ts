@@ -25,6 +25,7 @@ const projects = defineCollection({
       mobile: z.string().optional(),
       video: z.string().optional(),
     }).default({}),
+    regionNote: z.string().optional(),   // e.g. "may be region-restricted"
     aiDraft: z.string().optional(),      // AI-written description, for you to review
   }),
 });
