@@ -19,9 +19,14 @@ const labels = { security: 'Cybersecurity', wordpress: 'WordPress', mobile: 'Mob
     <div class="meta">
       <span>Role <b>{d.role}</b></span>
       {d.impact && <span>Result <b>{d.impact}</b></span>}
-      {d.url && <a href={d.url} rel="noopener">Visit live site ↗</a>}
-      {d.repo && <a href={d.repo} rel="noopener">View code ↗</a>}
+
     </div>
+    {(d.url || d.repo) && (
+      <div class="cta" style="margin:-10px 0 34px">
+        {d.url && <a class="btn primary" href={d.url} target="_blank" rel="noopener">Visit {new URL(d.url).hostname.replace(/^www\./, '')} ↗</a>}
+        {d.repo && <a class="btn" href={d.repo} target="_blank" rel="noopener">View code ↗</a>}
+      </div>
+    )}
     {(d.shots.desktop || d.shots.video) && (
       <div class="shotrow">
         <div class="shotframe">
